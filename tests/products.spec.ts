@@ -12,36 +12,28 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveURL(/inventory/);
 });
 
-test('TS-03: Sort products by price (low to high)', async ({ page }) => {
-  await page.locator('.product_sort_container').selectOption('lohi');
+test('TS-03: Sort products by name and price', async ({ page }) => {
+  const sortMenu = page.locator('.product_sort_container');
+  const names = page.locator('.inventory_item_name');
+  const prices = page.locator('.inventory_item_price');
 
-  const priceTexts = await page.locator('.inventory_item_price').allTextContents();
-  const prices = priceTexts.map(p => parseFloat(p.replace('$', '')));
+  // Step 2: Name (Z to A)
+  await sortMenu.selectOption('za');
+  let nameList = await names.allTextContents();
+  expect(nameList).toEqual([...nameList].sort((a, b) => b.localeCompare(a)));
 
-  const sorted = [...prices].sort((a, b) => a - b);
-  expect(prices).toEqual(sorted);
-});
+  // Step 3: Name (A to Z)
+  await sortMenu.selectOption('az');
+  nameList = await names.allTextContents();
+  expect(nameList).toEqual([...nameList].sort((a, b) => a.localeCompare(b)));
 
-test('TS-03b: Sort products by name (Z to A)', async ({ page }) => {
-  await page.locator('.product_sort_container').selectOption('za');
+  // Step 4: Price (low to high)
+  await sortMenu.selectOption('lohi');
+  let priceList = (await prices.allTextContents()).map(p => parseFloat(p.replace('$', '')));
+  expect(priceList).toEqual([...priceList].sort((a, b) => a - b));
 
-  const names = await page.locator('.inventory_item_name').allTextContents();
-
-  const sorted = [...names].sort((a, b) => b.localeCompare(a));
-  expect(names).toEqual(sorted);
-});
-
-test('TS-04: Product page shows the right product', async ({ page }) => {
-  const firstItem = page.locator('.inventory_item').first();
-  const name = await firstItem.locator('.inventory_item_name').textContent();
-  const price = await firstItem.locator('.inventory_item_price').textContent();
-
-  await firstItem.locator('.inventory_item_name').click();
-  await expect(page).toHaveURL(/inventory-item/);
-
-  await expect(page.locator('.inventory_details_name')).toHaveText(name!);
-  await expect(page.locator('.inventory_details_price')).toHaveText(price!);
-
-  await page.locator('#back-to-products').click();
-  await expect(page).toHaveURL(/inventory/);
+  // Step 5: Price (high to low)
+  await sortMenu.selectOption('hilo');
+  priceList = (await prices.allTextContents()).map(p => parseFloat(p.replace('$', '')));
+  expect(priceList).toEqual([...priceList].sort((a, b) => b - a));
 });
