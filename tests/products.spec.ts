@@ -37,3 +37,23 @@ test('TS-03: Sort products by name and price', async ({ page }) => {
   priceList = (await prices.allTextContents()).map(p => parseFloat(p.replace('$', '')));
   expect(priceList).toEqual([...priceList].sort((a, b) => b - a));
 });
+
+test('TS-04: View product details and return to product list', async ({ page }) => {
+  const firstItem = page.locator('.inventory_item').first();
+  const name = await firstItem.locator('.inventory_item_name').textContent();
+  const desc = await firstItem.locator('.inventory_item_desc').textContent();
+  const price = await firstItem.locator('.inventory_item_price').textContent();
+
+  // Step 1: Click the name of a product
+  await firstItem.locator('.inventory_item_name').click();
+
+  // Step 2: Check that the product details page opens
+  await expect(page).toHaveURL(/inventory-item/);
+  await expect(page.locator('.inventory_details_name')).toHaveText(name!);
+  await expect(page.locator('.inventory_details_desc')).toHaveText(desc!);
+  await expect(page.locator('.inventory_details_price')).toHaveText(price!);
+
+  // Step 3: Click "Back to products"
+  await page.locator('#back-to-products').click();
+  await expect(page).toHaveURL(/inventory/);
+});
