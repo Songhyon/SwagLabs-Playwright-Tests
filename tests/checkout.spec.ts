@@ -25,6 +25,8 @@ test('TS-08: Checkout with missing required information', async ({ page }) => {
 const lastName = 'User';
 const postalCode = '00100';
 
+await page.locator('#last-name').fill(lastName);
+await page.locator('#postal-code').fill(postalCode);
 
   await page.locator('#continue').click();
 
