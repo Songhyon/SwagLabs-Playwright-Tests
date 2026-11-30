@@ -2,10 +2,6 @@
 Playwright (TypeScript) test automation for Swag Lab (saucedemo.com) – Laurea Fundamentals of FunctionalTesting group project
 Anthony Ha, Oona Kärkkäinen, Joachim Pehkonen (Team 13)
 
-Fundamentals of Functional Testing
-
-Laurea University of Applied Sciences
-
 **Project/application description**
 
 The name of the application is Swag Labs. Swag Labs is a demo online shopping website designed for software testing. Users can browse different products, such as clothes, bags and bike lights. The primary users are customers who want to browse products and shop online.
@@ -13,6 +9,7 @@ The name of the application is Swag Labs. Swag Labs is a demo online shopping we
 The main functionalities of the application include user login and logout, browsing products, viewing product details and sorting products by name or by price. Users can also add and remove products from the shopping cart. The application allows users to complete the checkout process by entering their personal information, reviewing their order and completing the purchase.
 
 **Testing Objectives**
+
 The objective of this project is to verify that the main user journeys of Swag Labs work correctly. Including login, product browsing, shopping cart and checkout. The aim is to automate frequently repeated test scenarios using Robot Framework and Playwright.
 Scope
 
@@ -44,6 +41,20 @@ Test cases are first run manually, and the most important and repeatable ones ar
 
 The test design techniques used in this project are equivalence partitioning, error guessing and use case testing. Equivalence partitioning is used to divide inputs into valid and invalid groups, such as correct and incorrect login credentials or missing checkout information. Error guessing helps identify possible problems, such as errors caused by common user mistakes. Use case testing focuses on complete user journeys, such as logging in, adding products to the shopping cart and completing the checkout process.
 
+**Test assumptions**
+
+- Swag Labs is available during the testing period.
+- The test users (standard_user, problem_user, locked_out_user) and the password (secret_sauce) stay the same.
+- All team members have Playwright installed and can use the shared GitHub repository.
+  
+**Risks**
+
+- The demo site (Swag Labs) is down or slow, so tests cannot be run.
+- GitHub access problems. A team member cannot push their commits to the shared repository.
+- Limited time. The team has other courses and deadlines at the same time.
+- Robot Framework and Playwright installation or version problems on team members' computers.
+
+  
 **Test scenarios**
 
 **Authentication (Joachim)**
